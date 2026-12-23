@@ -1,0 +1,29 @@
+{
+  "name": "voice-ggs",
+  "version": "1.0.0",
+  "description": "Voice GG's - free real-time voice changer for Windows",
+  "author": "Voice GG's",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.voiceggs.app",
+    "productName": "Voice GG's",
+    "files": ["main.js", "preload.js", "src/**/*"],
+    "directories": { "output": "dist" },
+    "win": { "icon": "build/icon.png", "target": ["nsis", "portable"] },
+    "nsis": {
+      "artifactName": "VoiceGGs-Setup-${version}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Voice GG's"
+    },
+    "portable": { "artifactName": "VoiceGGs-Portable-${version}.${ext}" }
+  }
+}

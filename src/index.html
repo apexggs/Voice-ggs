@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:">
+<title>Voice GG's</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <div class="brand"><img src="logo.png" alt="">Voice GG's</div>
+  <button data-go="home" class="on">Home</button>
+  <button data-go="effects">Effects</button>
+  <button data-go="studio">Studio</button>
+  <button data-go="settings">Settings</button>
+</nav>
+<main>
+  <section id="home">
+    <h1>Welcome back</h1>
+    <div class="cols">
+      <div class="col">
+        <div class="hero">
+          <svg width="310" height="56" viewBox="0 0 310 56" stroke="#000" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M5 24v8M19 18v20M33 10v36M47 20v16M61 6v44M75 16v24M89 24v8M103 12v32M117 4v48M131 18v20M145 8v40M159 2v52M173 14v28M187 22v12M201 8v40M215 16v24M229 6v44M243 20v16M257 12v32M271 22v12M285 16v24M299 24v8"/></svg>
+          <button id="heroRec" class="mic" aria-label="Start recording"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="#000"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <div id="heroText" class="hero-text">Tap to record</div>
+        </div>
+        <div class="card">
+          <div class="row">
+            <div><h2>Live voice mode</h2><div class="muted">Change your voice during calls and games</div></div>
+            <button id="liveBtn" class="pill live" aria-pressed="false">Off</button>
+          </div>
+          <div class="meter"><i id="meter"></i></div>
+          <div id="liveInfo" class="muted"></div>
+        </div>
+        <div class="three">
+          <button id="importBtn" class="tile">Import audio</button>
+          <button id="ttsBtn" class="tile">Text to voice</button>
+          <button class="tile" data-go="studio">Voice mixer</button>
+        </div>
+      </div>
+      <div class="col">
+        <div class="row"><h2>Popular voices</h2><button class="link" data-go="effects">See all</button></div>
+        <div id="popular" class="three"></div>
+        <h2>Recent</h2>
+        <div id="recent" class="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="effects" hidden>
+    <h1>Voice effects</h1>
+    <input id="search" type="search" aria-label="Search voices" placeholder="Search voices">
+    <div id="tabs" class="chips"></div>
+    <div id="count" class="muted"></div>
+    <div id="voices" class="grid"></div>
+    <div class="applybar">
+      <label class="slider"><span><span>Effect intensity</span><span id="levelV">100%</span></span><input id="level" type="range" min="0" max="100" value="100"></label>
+      <button id="applyBtn" class="primary">Apply Robot</button>
+    </div>
+  </section>
+
+  <section id="studio" hidden>
+    <h1>Studio</h1>
+    <div class="cols">
+      <div class="col">
+        <div class="avatar"><span id="avatar"></span><div id="voiceName" class="vname">Robot voice</div></div>
+        <div class="player">
+          <button id="playBtn" class="play" aria-label="Play"></button>
+          <canvas id="wave" width="600" height="80"></canvas>
+          <span id="time" class="muted">0:00</span>
+        </div>
+        <div class="three">
+          <button id="recBtn" class="tile">Record</button>
+          <button id="importBtn2" class="tile">Import audio</button>
+          <button id="ttsBtn2" class="tile">Text to voice</button>
+        </div>
+        <h2>Compare</h2><div id="compare" class="chips"></div>
+        <h2>Presets</h2><div id="presets" class="chips"></div>
+        <button id="savePreset" class="secondary">Save as my voice</button>
+      </div>
+      <div class="col">
+        <div id="sliders"></div>
+        <div class="card"><h2>Equalizer (Hz)</h2><div id="eq" class="eq"></div></div>
+        <h2>Export format</h2><div id="formats" class="chips"></div>
+        <div class="two"><button id="shareBtn" class="secondary">Share</button><button id="saveBtn" class="primary">Save</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="settings" hidden>
+    <h1>Settings</h1>
+    <div class="profile"><img src="logo.png" alt=""><div><div class="vname small">Voice GG's</div><div>Completely free · all voices unlocked</div></div></div>
+    <div class="cols">
+      <div class="col">
+        <h3>Audio</h3>
+        <div id="toggles" class="box"></div>
+        <h2>Devices and quality</h2>
+        <div class="card">
+          <label class="pick"><span>Microphone</span><select id="micSel"></select></label>
+          <label class="pick"><span>Output</span><select id="outSel"></select></label>
+          <label class="pick"><span>Sample rate</span><select id="rateSel"><option value="44100">44.1 kHz</option><option value="48000" selected>48 kHz</option><option value="96000">96 kHz</option></select></label>
+        </div>
+        <div class="card">
+          <h2>Use "Voice GG's" as a mic in other apps</h2>
+          <p class="muted">1. Install the free VB-CABLE driver (vb-audio.com/Cable) and restart the PC.<br>2. Here set Output to "CABLE Input" and turn Live mode on.<br>3. In Windows Sound settings, Recording tab, rename "CABLE Output" to "Voice GG's".<br>4. In Discord, games or Zoom, choose "Voice GG's" as the microphone.</p>
+          <div id="cableState" class="muted"></div>
+          <button id="winSound" class="secondary">Open Windows sound settings</button>
+        </div>
+      </div>
+      <div class="col">
+        <h3>General</h3>
+        <div class="box">
+          <div class="line"><span>Language</span><span class="muted">English</span></div>
+          <div class="line"><span>Audio format</span><span id="fmtLabel" class="muted">MP3</span></div>
+          <button class="line" id="privacyBtn"><span>Privacy policy</span><span class="muted">›</span></button>
+          <button class="line" id="rateBtn"><span>Rate the app</span><span class="muted">›</span></button>
+        </div>
+        <h2>Keyboard shortcuts</h2>
+        <div class="card keys">
+          <div class="line"><span>Start or stop recording</span><kbd>Ctrl + R</kbd></div>
+          <div class="line"><span>Live mode on or off</span><kbd>Ctrl + L</kbd></div>
+          <div class="line"><span>Save recording</span><kbd>Ctrl + S</kbd></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="ttsDlg">
+  <form method="dialog">
+    <h2>Text to voice</h2>
+    <textarea id="ttsText" rows="4" maxlength="2000" placeholder="Type something in English"></textarea>
+    <div class="two"><button value="cancel" class="secondary">Cancel</button><button value="ok" class="primary">Create</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script src="vendor/lame.min.js"></script>
+<script src="vendor/mp4-muxer.js"></script>
+<script src="voices.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
